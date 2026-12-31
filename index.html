@@ -83,7 +83,7 @@ async function tick(){
  $("h").textContent=p(Math.floor(t/3600));$("m").textContent=p(Math.floor(t/60)%60);$("s").textContent=p(t%60);
  $("note").textContent="Vom Chinamann aus Shenzhen, wo sieben Stunden früher Neujahr ist."
 }
-function unlock(){ready=true;$("title").textContent="Frohes neues Jahr!";$("count").hidden=true;$("note").textContent="Tipp auf das Siegel, um deinen Brief zu öffnen.";$("env").classList.add("ready");$("heart").remove();$("word").textContent="Öffnen";$("seal").disabled=false;$("seal").setAttribute("aria-label","Brief öffnen");if(!calm)party=true}
+function unlock(){ready=true;$("title").textContent="Frohes neues Jahr, Dariii ❤️";$("count").hidden=true;$("note").textContent="Tipp auf das Siegel, um deinen Brief zu öffnen.";$("env").classList.add("ready");$("heart").remove();$("word").textContent="Öffnen";$("seal").disabled=false;$("seal").setAttribute("aria-label","Brief öffnen");if(!calm)party=true}
 $("seal").onclick=async()=>{
  if(!ready)return;let t;
  try{const r=await fetch("brief.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;t=await r.text()}catch(e){$("note").textContent="Gerade kein Netz. Tipp gleich noch einmal auf das Siegel.";return}
