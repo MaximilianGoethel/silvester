@@ -53,7 +53,7 @@ h1{transition:opacity .3s;font:400 clamp(1.9rem,8vw,2.6rem)/1.25 var(--hand);tex
 <canvas id="sky" aria-hidden="true"></canvas>
 <main>
 <section id="stage">
-<h1 id="title">Erst um Mitternacht öffnen</h1>
+<h1 id="title">Liebe Daria,<br>bitte erst im neuen Jahr öffnen ❤️</h1>
 <div class="env" id="env">
 <div class="back"></div><div class="sheet"></div><div class="front"><i></i></div>
 <div class="flap"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0H100L53 96Q50 101 47 96Z" fill="#e8f0f9" stroke="#a9bdd8" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div>
@@ -81,7 +81,7 @@ async function tick(){
  if(left<=0){checking=true;await sync();checking=false;left=TARGET-now();if(left<=0)return unlock()}
  const t=Math.ceil(left/1000),p=n=>String(n).padStart(2,"0");
  $("h").textContent=p(Math.floor(t/3600));$("m").textContent=p(Math.floor(t/60)%60);$("s").textContent=p(t%60);
- $("note").textContent=left<=7*36e5?"In Shenzhen ist schon 2027. Bei dir gleich auch.":"Aus Shenzhen, wo 2027 sieben Stunden früher anfängt."
+ $("note").textContent="Vom Chinamann aus Shenzhen, wo sieben Stunden früher Neujahr ist."
 }
 function unlock(){ready=true;$("title").textContent="Frohes neues Jahr!";$("count").hidden=true;$("note").textContent="Tipp auf das Siegel, um deinen Brief zu öffnen.";$("env").classList.add("ready");$("heart").remove();$("word").textContent="Öffnen";$("seal").disabled=false;$("seal").setAttribute("aria-label","Brief öffnen");if(!calm)party=true}
 $("seal").onclick=async()=>{
